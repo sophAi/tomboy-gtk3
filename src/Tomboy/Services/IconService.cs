@@ -17,8 +17,15 @@ namespace Tomboy.Services
             // 1. Try GTK Icon Theme
             try
             {
-                var icon = Gtk.IconTheme.Default.LoadIcon(resourceName, size, 0);
-                if (icon != null) return icon;
+                var icon = Gtk.IconTheme.Default.LoadIcon(resourceName, size, Gtk.IconLookupFlags.ForceSize);
+                if (icon != null)
+                {
+                    if (icon.Width != size || icon.Height != size)
+                    {
+                        return icon.ScaleSimple(size, size, InterpType.Bilinear);
+                    }
+                    return icon;
+                }
             }
             catch { }
 

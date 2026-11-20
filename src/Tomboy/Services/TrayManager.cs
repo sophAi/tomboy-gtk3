@@ -11,6 +11,7 @@ namespace Tomboy.Services
     public class TrayManager
     {
         private StatusIcon statusIcon;
+        private int currentTrayIconSize = -1;
 
         public System.Action? OnCreateNewNote { get; set; }
         public System.Action? OnOpenStartHere { get; set; }
@@ -25,18 +26,16 @@ namespace Tomboy.Services
         public TrayManager()
         {
             statusIcon = new StatusIcon();
-            
-            // Load Tomboy Icon
-            Pixbuf? tomboyPb = IconService.GetIcon("tomboy", 24) ?? IconService.GetIcon("tomboy-48", 24);
-            if (tomboyPb != null)
+
+            // Load Tomboy Icon at standard panel size (22px) with padding
+            UpdateTrayIcon(statusIcon.Size > 0 ? statusIcon.Size : 28);
+
+            // Dynamically adapt to panel size changes while preserving whitespace around the icon
+            statusIcon.SizeChanged += (s, args) =>
             {
-                statusIcon.Pixbuf = tomboyPb;
-            }
-            else if (!SetStatusIconFromTheme(statusIcon, "tomboy", "accessories-text-editor", "text-editor", "document-open"))
-            {
-                Pixbuf pb = CreateFallbackTomboyPixbuf();
-                statusIcon.Pixbuf = pb;
-            }
+                UpdateTrayIcon(args.Size);
+                args.RetVal = true;
+            };
 
             statusIcon.TooltipText = "Tomboy Notes (.NET 8 + GTK3)";
             statusIcon.Visible = true;
@@ -46,6 +45,26 @@ namespace Tomboy.Services
 
             // Right-click: Open the Context Menu (matches Tomboy Tray.cs OnPopupMenu)
             statusIcon.PopupMenu += (s, e) => ShowContextMenu();
+        }
+
+        private void UpdateTrayIcon(int panelSize)
+        {
+            // Keep at least 6px vertical margin (3px top + 3px bottom) and cap at 22px
+            // to match standard mate-panel tray icons (e.g. volume control, fcitx5)
+            int targetSize = panelSize > 0 ? Math.Clamp(panelSize - 6, 16, 22) : 22;
+            if (targetSize == currentTrayIconSize) return;
+            currentTrayIconSize = targetSize;
+
+            Pixbuf? tomboyPb = IconService.GetIcon("tomboy", targetSize) ?? IconService.GetIcon("tomboy-48", targetSize);
+            if (tomboyPb != null)
+            {
+                statusIcon.Pixbuf = tomboyPb;
+            }
+            else if (!SetStatusIconFromTheme(statusIcon, "tomboy", "accessories-text-editor", "text-editor", "document-open"))
+            {
+                Pixbuf pb = CreateFallbackTomboyPixbuf(targetSize);
+                statusIcon.Pixbuf = pb;
+            }
         }
 
         private bool SetStatusIconFromTheme(StatusIcon icon, params string[] iconNames)
