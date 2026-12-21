@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: build_deb.sh
-# Description: Compiles and packages Tomboy (.NET 8 + GTK3 + LaTeX)
+# Description: Compiles and packages Tomboy (.NET 10 + GTK3 + LaTeX)
 #              into a standalone Debian (.deb) package.
-# Supported OS: Linux Mint 21 / 22 / 23, Ubuntu 22.04 / 24.04 / 26.04 (amd64)
+# Supported OS: Linux Mint 21 / 22 / 23 / 27, Ubuntu 22.04 / 24.04 / 26.04 (amd64)
 # ==============================================================================
 
 set -euo pipefail
@@ -16,7 +16,7 @@ VERSION="2.0.0-gtk3"
 ARCH="amd64"
 
 echo "=========================================================="
-echo "  Tomboy (.NET 8 + GTK3 + LaTeX) Debian Package Builder"
+echo "  Tomboy (.NET 10 + GTK3 + LaTeX) Debian Package Builder"
 echo "=========================================================="
 echo "Repository Root : $SCRIPT_DIR"
 echo "Output Package  : $OUTPUT_DEB"
@@ -27,7 +27,7 @@ echo "=========================================================="
 echo "[1/6] Checking prerequisites..."
 if ! command -v dotnet >/dev/null 2>&1; then
     echo "ERROR: 'dotnet' command not found."
-    echo "Please install .NET SDK (e.g. 'sudo apt install dotnet-sdk-8.0')."
+    echo "Please install .NET SDK (e.g. 'sudo apt install dotnet-sdk-10.0')."
     exit 1
 fi
 
@@ -90,7 +90,7 @@ else
     cat << 'EOF' > "$STAGING_DIR/usr/share/applications/tomboy.desktop"
 [Desktop Entry]
 Name=Tomboy Notes
-Comment=Desktop note-taking application (.NET 8 + GTK3)
+Comment=Desktop note-taking application (.NET 10 + GTK3)
 Exec=/usr/bin/tomboy %F
 Icon=tomboy
 Terminal=false
@@ -145,10 +145,10 @@ Architecture: $ARCH
 Maintainer: Tomboy Maintainers <tomboy-dev@gnome.org>
 Depends: libgtk-3-0 | libgtk-3-0t64, libglib2.0-0 | libglib2.0-0t64, dconf-gsettings-backend
 Recommends: texlive-latex-base, dvipng
-Description: Desktop note-taking application (.NET 8 + GTK3)
+Description: Desktop note-taking application (.NET 10 + GTK3)
  Tomboy is a classic desktop note-taking application for Linux.
  .
- Modernized port using .NET 8 and GtkSharp (GTK3).
+ Modernized port using .NET 10 and GtkSharp (GTK3).
  Supports Linux Mint mate-panel System Tray Icon, right-click menu,
  Notebooks, XML indentations, HTML export, URL auto-hyperlinks,
  and LaTeX math formula rendering.

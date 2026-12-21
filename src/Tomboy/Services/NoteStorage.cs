@@ -46,7 +46,7 @@ namespace Tomboy.Services
             return new NoteItem
             {
                 Title = "Start Here",
-                XmlContent = "<note-content version=\"0.1\" xmlns=\"http://beatniksoftware.com/tomboy\" xmlns:link=\"http://beatniksoftware.com/tomboy/link\" xmlns:size=\"http://beatniksoftware.com/tomboy/size\" xml:space=\"preserve\"><note-title>Start Here</note-title>\n\nWelcome to Tomboy Notes (.NET 8 + GTK3)!\n\nUse this note to get started.\n<list><list-item dir=\"ltr\">Click Create New Note to write ideas.</list-item><list-item dir=\"ltr\">Organize notes with Notebooks.<list><list-item dir=\"ltr\">Supports nested indentation and formatting.</list-item></list></list-item></list></note-content>"
+                XmlContent = "<note-content version=\"0.1\" xmlns=\"http://beatniksoftware.com/tomboy\" xmlns:link=\"http://beatniksoftware.com/tomboy/link\" xmlns:size=\"http://beatniksoftware.com/tomboy/size\" xml:space=\"preserve\"><note-title>Start Here</note-title>\n\nWelcome to Tomboy Notes (.NET 10 + GTK3)!\n\nUse this note to get started.\n<list><list-item dir=\"ltr\">Click Create New Note to write ideas.</list-item><list-item dir=\"ltr\">Organize notes with Notebooks.<list><list-item dir=\"ltr\">Supports nested indentation and formatting.</list-item></list></list-item></list></note-content>"
             };
         }
 

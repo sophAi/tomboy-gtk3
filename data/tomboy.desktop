@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Tomboy Notes
-Comment=Desktop note-taking application (.NET 8 + GTK3)
+Comment=Desktop note-taking application (.NET 10 + GTK3)
 Exec=/usr/bin/tomboy
 Icon=tomboy
 Terminal=false

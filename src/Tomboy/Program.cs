@@ -143,7 +143,7 @@ Options:
 
             if (parsed.Action == CommandLineAction.Version)
             {
-                Console.WriteLine("Tomboy Notes 2.0.0 (.NET 8 + GTK3)");
+                Console.WriteLine("Tomboy Notes 2.0.0 (.NET 10 + GTK3)");
                 return;
             }
 
@@ -381,7 +381,7 @@ Options:
                         {
                             ProgramName = "Tomboy Notes",
                             Version = "2.0.0",
-                            Comments = "Classic desktop note-taking application ported to .NET 8 and GTK3.\nFully compatible with Linux Mint (MATE Panel) System Tray & DBus RemoteControl.",
+                            Comments = "Classic desktop note-taking application ported to .NET 10 and GTK3.\nFully compatible with Linux Mint (MATE Panel) System Tray & DBus RemoteControl.",
                             Website = "https://wiki.gnome.org/Apps/Tomboy",
                             Authors = new[] { "Alex Graveley", "Boyd Timothy", "Tomboy Contributors", "Antigravity Team" }
                         };

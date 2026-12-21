@@ -40,7 +40,7 @@ namespace Tomboy.Services
                 statusIcon.Pixbuf = CreatePaddedTrayIcon(pb, canvasSize, iconSize);
             }
 
-            statusIcon.TooltipText = "Tomboy Notes (.NET 8 + GTK3)";
+            statusIcon.TooltipText = "Tomboy Notes (.NET 10 + GTK3)";
             statusIcon.Visible = true;
 
             // Left-click: Open the Note Menu with recent notes (matches Tomboy Tray.cs OnActivate)

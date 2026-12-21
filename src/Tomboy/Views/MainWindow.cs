@@ -442,7 +442,7 @@ namespace Tomboy.Views
                 {
                     ProgramName = "Tomboy Notes",
                     Version = "2.0.0",
-                    Comments = "Classic desktop note-taking application ported to .NET 8 and GTK3.",
+                    Comments = "Classic desktop note-taking application ported to .NET 10 and GTK3.",
                     Website = "https://wiki.gnome.org/Apps/Tomboy"
                 };
                 about.Run();

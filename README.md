@@ -1,18 +1,19 @@
-# Tomboy Notes (.NET 8 + GTK3 + LaTeX)
+# Tomboy Notes (.NET 10 + GTK3 + LaTeX)
 
-Modernized Linux desktop note-taking application ported to **.NET 8** and **GTK+ 3 (GtkSharp)**, with built-in **LaTeX math formula rendering** and classic Tomboy compatibility.
+Modernized Linux desktop note-taking application ported to **.NET 10** and **GTK+ 3 (GtkSharp)**, with built-in **LaTeX math formula rendering** and classic Tomboy compatibility.
 
 ---
 
 ## 🌟 特色功能 (Features)
 
-- **現代化架構**：以 .NET 8 LTS 與 GtkSharp (GTK3) 重構，擺脫舊版 Mono 2.x 與 GTK2 依賴，相容 Linux Mint 21 / 22 / 23 與 Ubuntu 22.04 / 24.04 / 26.04+。
+- **現代化架構**：以 .NET 10 LTS 與 GtkSharp (GTK3) 重構，擺脫舊版 Mono 2.x 與 GTK2 依賴，相容 Linux Mint 21 / 22 / 23 / 27 與 Ubuntu 22.04 / 24.04 / 26.04+。
 - **系統匣圖示與動態筆記選單 (System Tray & Note Menu)**：
   - 完美支援 Linux Mint MATE Panel、Cinnamon 與 XFCE 系統匣。
   - **滑鼠左鍵點選（或全域快速鍵 `<Alt>F12`）**：彈出原生 Tomboy 筆記選單，即時動態列出「最近修改筆記清單 (Recent Notes)」，點選任一筆記直接開啟或定焦該視窗。
   - **滑鼠右鍵點選**：彈出完整功能選單，除了新建、搜尋、同步、偏好設定、關於與結束外，亦提供「🕒 最近筆記」子選單，確保左右鍵皆可快速存取最近筆記。
   - **連動進階設定 (Min/Max Note Count)**：完整連動「偏好設定」→「進階」之「最近使用文件清單中顯示最小筆記數」與「最大筆記數」，比對原始 Tomboy 邏輯（優先納入釘選筆記、3 天內更動筆記，並在未達最小筆數時依修改時間遞補，上限為最大筆數），設定變更即時生效。
   - 具備標題底線自動轉義（避免 GTK 誤判為快速鍵）與長標題自動截斷省略號（Ellipsify）。
+  - **系統匣圖示比例與留白最佳化**：強制以精準尺寸載入系統圖示（`IconLookupFlags.ForceSize`），並將 `22×22` 原生圖示置中繪製於 `32×32` 透明畫布（四周各留白 `5px`），在 MATE Panel 上保持清晰邊距、不貼底且與標準系統匣圖示大小一致。
 - **整合 LaTeX 數學公式渲染**：
   - 輸入 `\[ E = mc^2 \]` 自動排程渲染高品質數學公式影像。
   - 點選公式影像即時切換回 LaTeX 原始語法進行編輯，離開後自動重新渲染。
@@ -77,6 +78,7 @@ Modernized Linux desktop note-taking application ported to **.NET 8** and **GTK+
   - 支援筆記本篩選分類，筆記刪除後自動保持在目前選擇的筆記本。
 - **跨筆記複製貼上自動保持縮排清單格式 (Bulleted / Indented List Paste Preservation)**：
   - 完美支援從任一筆記複製含有項目符號與多層級縮排（`•`、`◦`、`‣` 或多層 Tab/空格清單）的段落，貼入其他筆記時自動解析其層級深度並精準重建 `depth` 縮排標籤與左邊距，徹底解決跨筆記複製時縮排格式丟失或變成一般純文字的問題。
+  - **Emoji 清單安全貼上與批次最佳化**：以 `SafeGetDirection` 攔截 UTF-16 代理對（Emoji）字元避免傳入 `Pango.Global.UnicharDirection` 引發記憶體保護違規（`AccessViolationException`）閃退，並於貼上大量清單時暫停重複事件與 Undo 記錄以消除卡頓。
 - **LaTeX 穩定性強化與 GTK3 雷區防護**：
   - 移除原 `latex_code` 隱藏標籤之 `Invisible = true`，改以極微字級 `Size = 1` 縮放隱藏，徹底根除 GTK 3 底層排版引擎（`gtktextlayout` / `gtktextiter`）因可見長度計算錯誤而引發的 `Byte index off the end of the line` 致命崩潰。
   - 強化公式語法過濾，要求候選字串內部必須包含常見 LaTeX 數學運算或符號（如 `\frac`, `^`, `_`, `=`, `+`, `-` 等），避免一般技術路徑（如 `\(x86\)`）或跳脫字元被誤判為公式。
@@ -162,13 +164,15 @@ tomboy-gtk3/
 
 ## 🛠️ 開發與建置需求 (Prerequisites)
 
-### 1. 安裝建置工具 (.NET 8 SDK 與 dpkg)
+### 1. 安裝建置工具 (.NET 10 SDK 與 dpkg)
 
 在 Linux Mint / Ubuntu 上執行：
 ```bash
 sudo apt update
-sudo apt install -y dotnet-sdk-8.0 dpkg build-essential
+sudo apt install -y dotnet-sdk-10.0 dpkg build-essential
 ```
+
+> **Linux Mint 27 / Ubuntu 26.04 說明**：系統套件庫已全面升級至 `.NET 10 LTS`（`dotnet-sdk-10.0`）與 `t64` 執行期函式庫（`libgtk-3-0t64`、`libglib2.0-0t64`），`build_deb.sh` 已完整相容上述環境。
 
 ### 2. 安裝 LaTeX 執行階段相依套件 (若需公式渲染)
 
